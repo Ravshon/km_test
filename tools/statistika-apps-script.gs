@@ -1,5 +1,5 @@
 /**
- * km_test — test urinishlari statistikasi (Google Apps Script) — 7-versiya
+ * km_test — test urinishlari statistikasi (Google Apps Script) — 8-versiya
  *
  * O'rnatish / yangilash:
  *   1. Jadvalni oching → Kengaytmalar (Extensions) → Apps Script.
@@ -7,7 +7,9 @@
  *   3. Deploy → Manage deployments → qalam belgisi → Version: New version → Deploy.
  *      (Birinchi marta: Deploy → New deployment → Web app; Execute as: Me; Who has access: Anyone.)
  *   4. Funksiyalar ro'yxatidan "ornatish" ni tanlab, "Run" bosing (bir marta) —
- *      "Hisobot" varag'i quriladi va har 5 daqiqada avtomatik yangilanib turadi.
+ *      eski 5 daqiqalik avtomatik ishga tushish o'chiriladi va "Hisobot" quriladi.
+ *
+ * Skript faqat talaba testni boshlaganda va tugatganda ishlaydi. Hech kim kirmasa — ishlamaydi.
  */
 
 const SHEET_ATTEMPTS = 'Urinishlar';
@@ -57,12 +59,14 @@ function doPost(e) {
       ]]);
     }
     markChanged_();
-    return out_({ ok: true });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
   } finally {
     try { lock.releaseLock(); } catch (x) {}
   }
+  // Ma'lumot yozib bo'lingach, hisobot yangilanadi (yozish navbatini to'xtatmagan holda)
+  try { refreshReportAfterChange_(); } catch (x) {}
+  return out_({ ok: true });
 }
 
 function doGet() {
@@ -135,12 +139,12 @@ function hideTechColumns_(sh) {
  * HISOBOT — formulalarsiz: skript ma'lumotlarni o'zi hisoblab, "Hisobot" varag'iga yozadi.
  */
 
-/** BIR MARTA ishga tushiring: hisobotni quradi va har 5 daqiqalik avtomatik yangilashni yoqadi. */
+/**
+ * BIR MARTA ishga tushiring: eski (har 5 daqiqalik) avtomatik ishga tushishlarni o'chiradi
+ * va hisobotni bir marta quradi. Shundan keyin skript faqat saytdan ma'lumot kelganda ishlaydi.
+ */
 function ornatish() {
-  ScriptApp.getProjectTriggers()
-    .filter(t => t.getHandlerFunction() === 'hisobotniYangilash')
-    .forEach(t => ScriptApp.deleteTrigger(t));
-  ScriptApp.newTrigger('hisobotniYangilash').timeBased().everyMinutes(5).create();
+  ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   hisobotniYangilash();
 }
 
@@ -150,27 +154,30 @@ function markChanged_() {
 }
 
 /**
- * Har 5 daqiqalik avtomatik ishga tushish shu funksiyani chaqiradi.
- * Yangi ma'lumot bo'lmasa (va kun almashmagan bo'lsa), hech narsa qilmay darhol chiqadi.
- * Qo'lda "Run" bosilganda esa har doim to'liq yangilaydi.
+ * Talaba testni boshlagan yoki tugatgandan keyin chaqiriladi.
+ * Bir vaqtda faqat bitta hisoblash ishlaydi; hisoblash paytida yangi ma'lumot kelsa,
+ * u tugagach yana bir marta yangilanadi — shunda hech bir natija tushib qolmaydi.
  */
-function hisobotniYangilash(e) {
-  const isAuto = !!(e && e.triggerUid);
-  const props = PropertiesService.getScriptProperties();
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const attempts = ss.getSheetByName(SHEET_ATTEMPTS);
-  const rows = attempts ? attempts.getLastRow() : 0;
-  const today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
-  if (isAuto && ss.getSheetByName(SHEET_REPORT)) {
-    const lastChange = Number(props.getProperty('lastChange') || 0);
-    const lastBuild = Number(props.getProperty('lastBuild') || 0);
-    const sameRows = String(rows) === props.getProperty('lastRows');
-    const sameDay = today === props.getProperty('lastBuildDay');
-    if (lastChange <= lastBuild && sameRows && sameDay) return; // o'zgarish yo'q
+function refreshReportAfterChange_() {
+  const lock = LockService.getDocumentLock();
+  if (!lock || !lock.tryLock(0)) return; // boshqa so'rov hozir hisoblayapti — u yangi ma'lumotni ham oladi
+  try {
+    const props = PropertiesService.getScriptProperties();
+    for (let k = 0; k < 3; k++) {
+      const startedAt = Date.now();
+      buildReport_();
+      props.setProperty('lastBuild', String(startedAt));
+      if (Number(props.getProperty('lastChange') || 0) <= startedAt) break;
+    }
+  } finally {
+    lock.releaseLock();
   }
-  const startedAt = Date.now(); // hisoblash paytida kelgan ma'lumot keyingi safar hisobga olinadi
+}
+
+/** Hisobotni qo'lda yangilash: muharrirda tanlab "Run" bosing. */
+function hisobotniYangilash() {
   buildReport_();
-  props.setProperties({ lastBuild: String(startedAt), lastRows: String(rows), lastBuildDay: today });
+  PropertiesService.getScriptProperties().setProperty('lastBuild', String(Date.now()));
 }
 
 function buildReport_() {
@@ -228,7 +235,7 @@ function buildReport_() {
   if (!sh) sh = ss.insertSheet(SHEET_REPORT, 0);
   sh.clear();
   sh.getRange('A1').setValue('Test urinishlari — umumiy hisobot').setFontSize(14).setFontWeight('bold');
-  sh.getRange('A2').setValue('Yangilangan: ' + fmt(now) + '  (har 5 daqiqada avtomatik yangilanadi)')
+  sh.getRange('A2').setValue('Yangilangan: ' + fmt(now) + '  (talaba testni boshlaganda yoki tugatganda yangilanadi)')
     .setFontColor('#64748b');
 
   const kpis = [
