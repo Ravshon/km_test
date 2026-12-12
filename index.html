@@ -1387,9 +1387,10 @@
             return Object.keys(courseNode).filter(d => directionCode(d) === filter.code);
         }
 
+        // Faqat guruhga mos kurs ochiladi; o'sha kursda yo'nalish bo'lmasa — hech narsa ochilmaydi
         function allowedCourses(formNode, filter) {
-            const withDir = Object.keys(formNode || {}).filter(c => allowedDirections(formNode[c], filter).length);
-            return withDir.includes(filter.course) ? [filter.course] : withDir;
+            const node = formNode || {};
+            return node[filter.course] && allowedDirections(node[filter.course], filter).length ? [filter.course] : [];
         }
 
         function filterKeys(levelName, node, keys) {
