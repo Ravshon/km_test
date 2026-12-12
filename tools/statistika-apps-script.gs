@@ -1,5 +1,5 @@
 /**
- * km_test — test urinishlari statistikasi (Google Apps Script) — 5-versiya
+ * km_test — test urinishlari statistikasi (Google Apps Script) — 6-versiya
  *
  * O'rnatish / yangilash:
  *   1. Jadvalni oching → Kengaytmalar (Extensions) → Apps Script.
@@ -118,6 +118,16 @@ function formatAttempts_(sh) {
   sh.setColumnWidths(1, HEADERS.length, 120);
   sh.setColumnWidth(COL.name, 200);
   sh.setColumnWidth(COL.subject, 260);
+  hideTechColumns_(sh);
+}
+
+/**
+ * "Qurilma ID" va "Urinish ID" ustunlari ko'rinmaydi (yashiriladi).
+ * Ular o'chirilmaydi: Urinish ID test tugaganda natijani to'g'ri qatorga yozish uchun,
+ * Qurilma ID esa noyob qurilmalar sonini hisoblash uchun kerak.
+ */
+function hideTechColumns_(sh) {
+  sh.hideColumns(COL.device, 2);
 }
 
 /**
@@ -136,7 +146,7 @@ function ornatish() {
 /** Hisobotni hozirning o'zida yangilash (qo'lda ham ishga tushirish mumkin). */
 function hisobotniYangilash() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  ensureSheets_();
+  hideTechColumns_(ensureSheets_());
   const data = ss.getSheetByName(SHEET_ATTEMPTS).getDataRange().getValues().slice(1)
     .filter(r => r[COL.id - 1]);
   const v = (r, k) => r[COL[k] - 1];
