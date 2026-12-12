@@ -1288,9 +1288,27 @@
             return m ? m[1] : '';
         }
 
+        // Guruh turi: "KM" (KM shakli), "" (Kunduzgi), "M"/"MM" (Magistratura)
+        function groupKind() {
+            if (navPath[0] === 'Magistratura') return 'M';
+            return attemptContext().form === 'Kunduzgi' ? 'K' : 'KM';
+        }
+
         function groupExample() {
             const yy = groupYearSuffix() || '26';
-            return attemptContext().form === 'Kunduzgi' ? `101-BT-${yy}` : `KM101-BT-${yy}`;
+            const kind = groupKind();
+            if (kind === 'M') return `M101-MAT-${yy}`;
+            return kind === 'K' ? `101-BT-${yy}` : `KM101-BT-${yy}`;
+        }
+
+        // Guruh bo'yicha filtr kursli bo'limlarda ishlaydi (2026-2027 Bakalavriat va Magistratura)
+        function groupFilterEnabled() {
+            for (let i = 1; i < 10; i++) {
+                const lvl = getLevelName(i);
+                if (!lvl) break;
+                if (lvl === 'Kurs') return true;
+            }
+            return false;
         }
 
         function showStudentScreen() {
@@ -1324,8 +1342,8 @@
             if (!nameOk(lastName)) { errors.push("Familiyani to'g'ri kiriting"); ln.classList.add('invalid'); }
             if (!nameOk(firstName)) { errors.push("Ismni to'g'ri kiriting"); fn.classList.add('invalid'); }
             let filter = null;
-            if (studentStepDepth() > 1) {
-                // Ta'lim shakli bor bo'limlar: guruh nomidan kurs va yo'nalish aniqlanadi
+            if (groupFilterEnabled()) {
+                // Kursli bo'limlar: guruh nomidan kurs va yo'nalish aniqlanadi
                 const parsed = parseGroup(group);
                 if (!parsed) {
                     errors.push("Guruh xato kiritilgan");
@@ -1337,8 +1355,7 @@
                     group = parsed.normalized;
                     filter = { course: parsed.course, code: parsed.code };
                     const formNode = getNode(navPath) || {};
-                    const hasAnyDirection = Object.values(formNode).some(c => c && Object.keys(c).length);
-                    if (hasAnyDirection && !allowedCourses(formNode, filter).length) {
+                    if (!allowedCourses(formNode, filter).length) {
                         errors.push("Guruh xato kiritilgan");
                         gr.classList.add('invalid');
                     }
@@ -1367,19 +1384,18 @@
         let groupFilter = null;
 
         function parseGroup(raw) {
-            const isKM = attemptContext().form !== 'Kunduzgi';
+            const kind = groupKind();
             let g = String(raw || '').toUpperCase().replace(/\s+/g, '');
-            if (isKM) g = g.replace(/^KM-?(?=\d)/, 'KM');
-            const re = isKM
-                ? /^KM(\d)(\d{2})-([A-Z]+)(\([A-Z]+\))?-(\d{2})$/
-                : /^(\d)(\d{2})-([A-Z]+)(\([A-Z]+\))?-(\d{2})$/;
+            g = g.replace(/^(KM|MM|M)-(?=\d)/, '$1');
+            const prefix = kind === 'KM' ? 'KM' : (kind === 'M' ? '(?:MM|M)' : '');
+            const re = new RegExp('^' + prefix + '(\\d)(\\d{2})-([A-Z]+)(\\([A-Z]+\\))?-(\\d{2})$');
             const m = g.match(re);
             if (!m) return null;
             return { normalized: g, course: courseFromSuffix(m[5]), code: m[3], year: m[5] };
         }
 
         function directionCode(name) {
-            return String(name).toUpperCase().replace(/^(KM|K)-/, '').replace(/\s*\(.*?\)\s*/g, '').trim();
+            return String(name).toUpperCase().replace(/^(KM|MM|M|K)-/, '').replace(/\s*\(.*?\)\s*/g, '').trim();
         }
 
         function allowedDirections(courseNode, filter) {
