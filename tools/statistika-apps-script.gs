@@ -1,5 +1,5 @@
 /**
- * km_test — test urinishlari statistikasi (Google Apps Script) — 6-versiya
+ * km_test — test urinishlari statistikasi (Google Apps Script) — 7-versiya
  *
  * O'rnatish / yangilash:
  *   1. Jadvalni oching → Kengaytmalar (Extensions) → Apps Script.
@@ -56,6 +56,7 @@ function doPost(e) {
         secs / 86400, new Date()
       ]]);
     }
+    markChanged_();
     return out_({ ok: true });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
@@ -143,8 +144,36 @@ function ornatish() {
   hisobotniYangilash();
 }
 
-/** Hisobotni hozirning o'zida yangilash (qo'lda ham ishga tushirish mumkin). */
-function hisobotniYangilash() {
+/** Saytdan yangi ma'lumot kelganini belgilaydi. */
+function markChanged_() {
+  PropertiesService.getScriptProperties().setProperty('lastChange', String(Date.now()));
+}
+
+/**
+ * Har 5 daqiqalik avtomatik ishga tushish shu funksiyani chaqiradi.
+ * Yangi ma'lumot bo'lmasa (va kun almashmagan bo'lsa), hech narsa qilmay darhol chiqadi.
+ * Qo'lda "Run" bosilganda esa har doim to'liq yangilaydi.
+ */
+function hisobotniYangilash(e) {
+  const isAuto = !!(e && e.triggerUid);
+  const props = PropertiesService.getScriptProperties();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const attempts = ss.getSheetByName(SHEET_ATTEMPTS);
+  const rows = attempts ? attempts.getLastRow() : 0;
+  const today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+  if (isAuto && ss.getSheetByName(SHEET_REPORT)) {
+    const lastChange = Number(props.getProperty('lastChange') || 0);
+    const lastBuild = Number(props.getProperty('lastBuild') || 0);
+    const sameRows = String(rows) === props.getProperty('lastRows');
+    const sameDay = today === props.getProperty('lastBuildDay');
+    if (lastChange <= lastBuild && sameRows && sameDay) return; // o'zgarish yo'q
+  }
+  const startedAt = Date.now(); // hisoblash paytida kelgan ma'lumot keyingi safar hisobga olinadi
+  buildReport_();
+  props.setProperties({ lastBuild: String(startedAt), lastRows: String(rows), lastBuildDay: today });
+}
+
+function buildReport_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   hideTechColumns_(ensureSheets_());
   const data = ss.getSheetByName(SHEET_ATTEMPTS).getDataRange().getValues().slice(1)
