@@ -1,15 +1,17 @@
 /**
- * km_test — test urinishlari statistikasi (Google Apps Script) — 8-versiya
+ * km_test — test urinishlari statistikasi (Google Apps Script) — 9-versiya
  *
  * O'rnatish / yangilash:
  *   1. Jadvalni oching → Kengaytmalar (Extensions) → Apps Script.
  *   2. Ushbu kodni to'liq nusxalab qo'ying va saqlang.
  *   3. Deploy → Manage deployments → qalam belgisi → Version: New version → Deploy.
  *      (Birinchi marta: Deploy → New deployment → Web app; Execute as: Me; Who has access: Anyone.)
- *   4. Funksiyalar ro'yxatidan "ornatish" ni tanlab, "Run" bosing (bir marta) —
- *      eski 5 daqiqalik avtomatik ishga tushish o'chiriladi va "Hisobot" quriladi.
+ *   4. Jadvalni qayta oching: yuqorida "📊 Hisobot" menyusi paydo bo'ladi.
  *
- * Skript faqat talaba testni boshlaganda va tugatganda ishlaydi. Hech kim kirmasa — ishlamaydi.
+ * Skript faqat ikki holatda ishlaydi:
+ *   - talaba testni boshlaganda yoki tugatganda — "Urinishlar" varag'iga bitta qator yoziladi (bir lahzalik ish);
+ *   - siz "📊 Hisobot → Hisobotni yangilash" ni bosganingizda — "Hisobot" varag'i qayta hisoblanadi.
+ * Hech qanday taymer yo'q: hech kim kirmasa, hech narsa ishlamaydi.
  */
 
 const SHEET_ATTEMPTS = 'Urinishlar';
@@ -58,15 +60,12 @@ function doPost(e) {
         secs / 86400, new Date()
       ]]);
     }
-    markChanged_();
+    return out_({ ok: true });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
   } finally {
     try { lock.releaseLock(); } catch (x) {}
   }
-  // Ma'lumot yozib bo'lingach, hisobot yangilanadi (yozish navbatini to'xtatmagan holda)
-  try { refreshReportAfterChange_(); } catch (x) {}
-  return out_({ ok: true });
 }
 
 function doGet() {
@@ -139,45 +138,25 @@ function hideTechColumns_(sh) {
  * HISOBOT — formulalarsiz: skript ma'lumotlarni o'zi hisoblab, "Hisobot" varag'iga yozadi.
  */
 
+/** Jadval ochilganda "📊 Hisobot" menyusini qo'shadi. */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('📊 Hisobot')
+    .addItem('Hisobotni yangilash', 'hisobotniYangilash')
+    .addToUi();
+}
+
 /**
- * BIR MARTA ishga tushiring: eski (har 5 daqiqalik) avtomatik ishga tushishlarni o'chiradi
- * va hisobotni bir marta quradi. Shundan keyin skript faqat saytdan ma'lumot kelganda ishlaydi.
+ * Eski taymerlarni o'chirish (kerak bo'lsa, bir marta ishga tushiring).
+ * Bu loyihada hech qanday taymer bo'lmasligi kerak.
  */
 function ornatish() {
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
-  hisobotniYangilash();
 }
 
-/** Saytdan yangi ma'lumot kelganini belgilaydi. */
-function markChanged_() {
-  PropertiesService.getScriptProperties().setProperty('lastChange', String(Date.now()));
-}
-
-/**
- * Talaba testni boshlagan yoki tugatgandan keyin chaqiriladi.
- * Bir vaqtda faqat bitta hisoblash ishlaydi; hisoblash paytida yangi ma'lumot kelsa,
- * u tugagach yana bir marta yangilanadi — shunda hech bir natija tushib qolmaydi.
- */
-function refreshReportAfterChange_() {
-  const lock = LockService.getDocumentLock();
-  if (!lock || !lock.tryLock(0)) return; // boshqa so'rov hozir hisoblayapti — u yangi ma'lumotni ham oladi
-  try {
-    const props = PropertiesService.getScriptProperties();
-    for (let k = 0; k < 3; k++) {
-      const startedAt = Date.now();
-      buildReport_();
-      props.setProperty('lastBuild', String(startedAt));
-      if (Number(props.getProperty('lastChange') || 0) <= startedAt) break;
-    }
-  } finally {
-    lock.releaseLock();
-  }
-}
-
-/** Hisobotni qo'lda yangilash: muharrirda tanlab "Run" bosing. */
+/** "Hisobot" varag'ini qayta hisoblash — faqat siz bosganingizda ishlaydi. */
 function hisobotniYangilash() {
   buildReport_();
-  PropertiesService.getScriptProperties().setProperty('lastBuild', String(Date.now()));
+  try { SpreadsheetApp.getActiveSpreadsheet().toast("Hisobot yangilandi", '📊 Hisobot', 3); } catch (x) {}
 }
 
 function buildReport_() {
@@ -235,7 +214,7 @@ function buildReport_() {
   if (!sh) sh = ss.insertSheet(SHEET_REPORT, 0);
   sh.clear();
   sh.getRange('A1').setValue('Test urinishlari — umumiy hisobot').setFontSize(14).setFontWeight('bold');
-  sh.getRange('A2').setValue('Yangilangan: ' + fmt(now) + '  (talaba testni boshlaganda yoki tugatganda yangilanadi)')
+  sh.getRange('A2').setValue('Yangilangan: ' + fmt(now) + '  (yangilash: 📊 Hisobot → Hisobotni yangilash)')
     .setFontColor('#64748b');
 
   const kpis = [
