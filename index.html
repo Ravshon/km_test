@@ -306,6 +306,10 @@
         .progress-ring-circle { transition: stroke-dashoffset 0.6s ease; transform: rotate(-90deg); transform-origin: 50% 50%; }
 
         mjx-container { display: inline-block !important; margin: 0 2px; }
+
+        .footer-link { color: var(--text-sec); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--border-strong); }
+        .footer-link:hover { color: var(--primary); border-color: var(--primary); }
+        @media (max-width: 1023.98px) { .app.wide .site-footer { display: none; } }
     </style>
 </head>
 
@@ -682,6 +686,13 @@
                 </div>
             </div>
         </div>
+
+        <footer class="site-footer mt-8 mb-2 text-center text-xs leading-relaxed" style="color:var(--text-muted);">
+            <a href="https://github.com/doston1808/km_test" target="_blank" rel="noopener" class="footer-link">doston1808/km_test</a>
+            ochiq repozitoriysi asosida
+            <a href="https://github.com/Ravshon" target="_blank" rel="noopener" class="footer-link">@Ravshon</a>
+            tomonidan yangilandi
+        </footer>
     </div>
 
     <!-- Custom Modal -->
