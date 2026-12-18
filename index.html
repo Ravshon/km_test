@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f4f0">
     <title>Test Tizimi</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@latest/font/lucide.min.css">
@@ -26,442 +27,306 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
         :root {
-            --bg: #f0f4f8;
-            --card: rgba(255, 255, 255, 0.92);
+            --bg: #f5f4f0;
+            --card: rgba(255, 255, 255, 0.86);
             --card-solid: #ffffff;
-            --border: rgba(203, 213, 225, 0.5);
-            --text: #0f172a;
-            --text-sec: #475569;
-            --text-muted: #94a3b8;
-            --primary: #2563eb;
-            --primary-glow: rgba(37, 99, 235, 0.15);
-            --success: #059669;
-            --success-bg: #ecfdf5;
-            --error: #dc2626;
-            --error-bg: #fef2f2;
-            --accent: #f59e0b;
-            --shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
-            --shadow-lg: 0 4px 24px rgba(0, 0, 0, 0.07);
+            --surface: #f8f7f4;
+            --border: #e6e3dc;
+            --border-strong: #d6d2c8;
+            --track: #e9e6df;
+            --text: #1c1b19;
+            --text-sec: #57534e;
+            --text-muted: #8f8a82;
+            --primary: #3448c5;
+            --primary-hover: #2a3aa6;
+            --primary-glow: rgba(52, 72, 197, 0.12);
+            --on-primary: #ffffff;
+            --success: #15803d;
+            --success-bg: #ecf8f0;
+            --success-border: #9fd8b3;
+            --error: #c2410c;
+            --error-bg: #fdf1ea;
+            --error-border: #f3b994;
+            --accent: #d97706;
+            --shadow: 0 1px 2px rgba(28, 27, 25, 0.04), 0 2px 8px rgba(28, 27, 25, 0.04);
+            --shadow-lg: 0 1px 2px rgba(28, 27, 25, 0.04), 0 8px 28px rgba(28, 27, 25, 0.06);
         }
 
         .dark {
-            --bg: #0c1222;
-            --card: rgba(22, 33, 62, 0.92);
-            --card-solid: #16213e;
-            --border: rgba(51, 65, 85, 0.5);
-            --text: #e2e8f0;
-            --text-sec: #94a3b8;
-            --text-muted: #64748b;
-            --primary: #3b82f6;
-            --primary-glow: rgba(59, 130, 246, 0.15);
-            --success: #10b981;
-            --success-bg: rgba(16, 185, 129, 0.1);
-            --error: #f87171;
-            --error-bg: rgba(248, 113, 113, 0.1);
+            --bg: #121316;
+            --card: rgba(28, 29, 34, 0.86);
+            --card-solid: #1c1d22;
+            --surface: #23252b;
+            --border: #2e3038;
+            --border-strong: #3b3e47;
+            --track: #2a2c33;
+            --text: #ecebe8;
+            --text-sec: #b4b0a9;
+            --text-muted: #7f7b75;
+            --primary: #7b8cff;
+            --primary-hover: #95a2ff;
+            --primary-glow: rgba(123, 140, 255, 0.16);
+            --on-primary: #0f1020;
+            --success: #4ade80;
+            --success-bg: rgba(74, 222, 128, 0.10);
+            --success-border: rgba(74, 222, 128, 0.45);
+            --error: #fb923c;
+            --error-bg: rgba(251, 146, 60, 0.10);
+            --error-border: rgba(251, 146, 60, 0.45);
             --accent: #fbbf24;
-            --shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.15);
-            --shadow-lg: 0 4px 24px rgba(0, 0, 0, 0.3);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.35);
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
+
+        html { -webkit-text-size-adjust: 100%; }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
             -webkit-tap-highlight-color: transparent;
             overflow-x: hidden;
             background-color: var(--bg);
+            background-image: radial-gradient(1200px 400px at 50% -120px, var(--primary-glow), transparent 70%);
+            background-repeat: no-repeat;
             color: var(--text);
-            transition: background-color 0.4s, color 0.4s;
+            transition: background-color 0.3s, color 0.3s;
         }
 
-        body::before {
-            content: '';
-            position: fixed;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(ellipse at 20% 20%, var(--primary-glow) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 80%, rgba(245, 158, 11, 0.06) 0%, transparent 50%);
-            pointer-events: none;
-            z-index: 0;
-            animation: bgFloat 20s ease-in-out infinite alternate;
-        }
-
-        @keyframes bgFloat {
-            0% {
-                transform: translate(0, 0) rotate(0deg);
-            }
-
-            100% {
-                transform: translate(-3%, -3%) rotate(3deg);
-            }
-        }
+        .app { max-width: 46rem; transition: max-width .25s ease; }
+        .app.wide { max-width: 76rem; }
 
         .glass-card {
             background: var(--card);
-            backdrop-filter: blur(16px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--border);
             box-shadow: var(--shadow);
         }
 
-        .screen {
-            position: relative;
-            z-index: 1;
+        .panel {
+            background: var(--card-solid);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
         }
 
+        .title-icon { background: var(--primary-glow); }
+        .title-icon i { font-size: 20px !important; color: var(--primary) !important; }
+
+        .screen { position: relative; z-index: 1; }
+
+        /* Tugmalar */
+        .btn-primary { background: var(--primary); color: var(--on-primary); transition: background .15s, transform .1s; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-ghost { background: var(--surface); color: var(--text-sec); border: 1px solid var(--border); transition: border-color .15s, color .15s, transform .1s; }
+        .btn-ghost:hover { border-color: var(--border-strong); color: var(--text); }
+        .btn-danger { background: var(--error-bg); color: var(--error); border: 1px solid var(--error-border); transition: transform .1s; }
+        .btn-primary:active, .btn-ghost:active, .btn-danger:active { transform: scale(0.97); }
+        #quiz-badge { display: none !important; }
+
+        kbd {
+            font-family: inherit; font-size: 10px; font-weight: 800;
+            padding: 1px 6px; border-radius: 6px;
+            background: var(--surface); border: 1px solid var(--border); border-bottom-width: 2px;
+            color: var(--text-sec);
+        }
+
+        /* Menyu kartalari */
+        .menu-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+        .menu-grid > * { min-width: 0; }
+        @media (min-width: 768px) { .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+
+        .menu-card {
+            background: var(--card-solid);
+            border: 1px solid var(--border);
+            transition: border-color .15s, box-shadow .15s, transform .15s;
+            min-height: 64px;
+        }
+        .menu-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+        .menu-card:active { transform: scale(0.98); }
+
+        /* Savol va javoblar */
+        .question-text { font-size: 1.05rem; line-height: 1.5; }
+        @media (min-width: 768px) { .question-text { font-size: 1.25rem; } }
+
         .option-btn {
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: border-color .15s, background-color .15s, box-shadow .15s, transform .1s;
             word-wrap: break-word;
             background: var(--card-solid);
             border: 1.5px solid var(--border);
             color: var(--text);
+            min-height: 56px;
+        }
+        .option-text { font-size: 0.95rem; line-height: 1.4; font-weight: 600; }
+        @media (min-width: 768px) { .option-text { font-size: 1rem; } }
+
+        .opt-letter {
+            width: 34px; height: 34px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+            font-weight: 800; font-size: 13px;
+            background: var(--surface); color: var(--text-sec); border: 1px solid var(--border);
+            transition: all .15s;
         }
 
-        .option-btn:not(:disabled):hover {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--primary-glow);
-            transform: translateY(-1px);
+        @media (hover: hover) {
+            .option-btn:not(:disabled):hover { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+            .option-btn:not(:disabled):hover .opt-letter { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
         }
+        .option-btn:not(:disabled):active { transform: scale(0.99); }
 
-        .option-btn:not(:disabled):active {
-            transform: scale(0.98);
-        }
-
-        .correct {
-            background-color: var(--success) !important;
-            color: #fff !important;
+        .option-btn.correct {
+            background-color: var(--success-bg) !important;
             border-color: var(--success) !important;
-            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2) !important;
+            color: var(--text) !important;
+            opacity: 1 !important;
         }
-
-        .wrong {
-            background-color: var(--error) !important;
-            color: #fff !important;
+        .option-btn.correct .opt-letter { background: var(--success); border-color: var(--success); color: var(--on-primary); }
+        .option-btn.wrong {
+            background-color: var(--error-bg) !important;
             border-color: var(--error) !important;
-            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2) !important;
+            color: var(--text) !important;
+            opacity: 1 !important;
         }
+        .option-btn.wrong .opt-letter { background: var(--error); border-color: var(--error); color: var(--on-primary); }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
+        /* Test ekrani joylashuvi */
+        .quiz-layout { display: block; }
+        @media (min-width: 1024px) {
+            .quiz-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+            .quiz-side { position: sticky; top: 92px; padding: 18px; max-height: calc(100vh - 110px); display: flex; flex-direction: column; }
+            .quiz-side .nav-grid { overflow-y: auto; min-height: 0; flex: 1; padding: 2px; }
+            .side-backdrop { display: none; }
+        }
+        @media (max-width: 1023.98px) {
+            #quiz-screen { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+            .quiz-side {
+                position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+                border-radius: 24px 24px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+                max-height: 75vh; display: flex; flex-direction: column;
+                transform: translateY(105%); transition: transform .28s cubic-bezier(.2,.8,.2,1);
+                visibility: hidden;
             }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            .quiz-side.open { transform: translateY(0); visibility: visible; }
+            .quiz-side .nav-grid { overflow-y: auto; min-height: 0; flex: 1; padding: 2px; }
+            .side-backdrop { position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .2s; }
+            .side-backdrop.open { opacity: 1; pointer-events: auto; }
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
+        .mobile-bar {
+            position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+            display: flex; gap: 8px; align-items: center;
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+            background: var(--card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid var(--border);
         }
+        .mb-btn { height: 52px; min-width: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 800; font-size: 15px; }
+        .mb-next { flex: 1.3; }
+        .mb-mid { flex: 1; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-size: 15px; color: var(--text); }
 
-        @keyframes scaleIn {
-            from {
-                opacity: 0;
-                transform: scale(0.95);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
+        /* Savollar raqamlari */
+        .nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; align-content: start; }
+        .nav-dot {
+            height: 40px; border-radius: 10px;
+            background: var(--surface); border: 1px solid var(--border);
+            color: var(--text-sec); font-weight: 800; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all .15s; user-select: none;
         }
+        .nav-dot:hover { border-color: var(--primary); }
+        .nav-dot.answered-correct { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+        .nav-dot.answered-wrong { background: var(--error-bg); color: var(--error); border-color: var(--error-border); }
+        .nav-dot.active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
 
-        @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(20px);
-            }
+        /* Animatsiyalar */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+        @keyframes slideInRight { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
 
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
+        .animate-fade-up { animation: fadeInUp 0.3s ease-out forwards; }
+        .animate-fade { animation: fadeIn 0.25s ease-out forwards; }
+        .animate-scale { animation: scaleIn 0.25s ease-out forwards; }
+        .animate-slide-right { animation: slideInRight 0.25s ease-out forwards; }
+        .animate-slide-left { animation: slideInLeft 0.25s ease-out forwards; }
 
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-20px);
-            }
+        .stagger-1 { animation-delay: 0.03s; opacity: 0; }
+        .stagger-2 { animation-delay: 0.06s; opacity: 0; }
+        .stagger-3 { animation-delay: 0.09s; opacity: 0; }
+        .stagger-4 { animation-delay: 0.12s; opacity: 0; }
+        .stagger-5 { animation-delay: 0.15s; opacity: 0; }
+        .stagger-6 { animation-delay: 0.18s; opacity: 0; }
+        .stagger-7 { animation-delay: 0.21s; opacity: 0; }
+        .stagger-8 { animation-delay: 0.24s; opacity: 0; }
 
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .animate-fade-up {
-            animation: fadeInUp 0.35s ease-out forwards;
-        }
-
-        .animate-fade {
-            animation: fadeIn 0.3s ease-out forwards;
-        }
-
-        .animate-scale {
-            animation: scaleIn 0.3s ease-out forwards;
-        }
-
-        .animate-slide-right {
-            animation: slideInRight 0.3s ease-out forwards;
-        }
-
-        .animate-slide-left {
-            animation: slideInLeft 0.3s ease-out forwards;
-        }
-
-        .stagger-1 {
-            animation-delay: 0.04s;
-            opacity: 0;
-        }
-
-        .stagger-2 {
-            animation-delay: 0.08s;
-            opacity: 0;
-        }
-
-        .stagger-3 {
-            animation-delay: 0.12s;
-            opacity: 0;
-        }
-
-        .stagger-4 {
-            animation-delay: 0.16s;
-            opacity: 0;
-        }
-
-        .stagger-5 {
-            animation-delay: 0.2s;
-            opacity: 0;
-        }
-
-        .stagger-6 {
-            animation-delay: 0.24s;
-            opacity: 0;
-        }
-
-        .stagger-7 {
-            animation-delay: 0.28s;
-            opacity: 0;
-        }
-
-        .stagger-8 {
-            animation-delay: 0.32s;
-            opacity: 0;
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+            .stagger-1, .stagger-2, .stagger-3, .stagger-4, .stagger-5, .stagger-6, .stagger-7, .stagger-8 { opacity: 1; }
         }
 
         .student-input {
-            background: var(--bg);
+            background: var(--surface);
             color: var(--text);
             border: 1px solid var(--border);
             transition: border-color .15s, box-shadow .15s;
+            font-size: 16px; /* iPhone'da avtomatik kattalashmasligi uchun */
         }
+        .student-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+        #st-group::placeholder { text-transform: none; }
+        .student-input.invalid { border-color: var(--error); }
 
-        .student-input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--primary-glow);
-        }
+        .timer-display { font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
+        .timer-warning { color: var(--error) !important; background: var(--error-bg) !important; }
 
-        #st-group::placeholder {
-            text-transform: none;
-        }
+        .toast { animation: fadeInUp 0.25s ease-out forwards; max-width: 360px; }
+        .toast-exit { animation: fadeIn 0.2s ease-out reverse forwards; }
 
-        .student-input.invalid {
-            border-color: var(--error);
-        }
-
-        .menu-card {
-            background: var(--card-solid);
-            border: 1.5px solid var(--border);
-            transition: all 0.2s ease;
-        }
-
-        .menu-card:hover {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--primary-glow), var(--shadow);
-            transform: translateY(-2px);
-        }
-
-        .menu-card:active {
-            transform: scale(0.97);
-        }
-
-        #nav-dots::-webkit-scrollbar {
-            display: none;
-        }
-
-        #nav-dots {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        .nav-dot {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background: var(--card-solid);
-            border: 1px solid var(--border);
-            color: var(--text-sec);
-            font-weight: 800;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: pointer;
-            flex-shrink: 0;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-        }
-
-        .nav-dot.active {
-            background: var(--primary);
-            color: #ffffff;
-            border-color: var(--primary);
-            transform: scale(1.1);
-            box-shadow: 0 4px 12px var(--primary-glow);
-        }
-
-        .nav-dot.answered-correct {
-            background: var(--success);
-            color: #fff;
-            border-color: var(--success);
-        }
-
-        .nav-dot.answered-wrong {
-            background: var(--error);
-            color: #fff;
-            border-color: var(--error);
-        }
-
-        .timer-display {
-            font-variant-numeric: tabular-nums;
-            letter-spacing: 0.05em;
-        }
-
-        .timer-warning {
-            color: var(--error) !important;
-        }
-
-        .toast {
-            animation: slideInRight 0.3s ease-out forwards;
-        }
-
-        .toast-exit {
-            animation: fadeIn 0.2s ease-out reverse forwards;
-        }
-
-        .confetti-piece {
-            position: fixed;
-            width: 8px;
-            height: 8px;
-            border-radius: 2px;
-            z-index: 9999;
-            pointer-events: none;
-        }
+        .confetti-piece { position: fixed; width: 8px; height: 8px; border-radius: 2px; z-index: 9999; pointer-events: none; }
 
         .skeleton {
-            background: linear-gradient(90deg, var(--border) 25%, transparent 50%, var(--border) 75%);
+            background: linear-gradient(90deg, var(--track) 25%, transparent 50%, var(--track) 75%);
             background-size: 200% 100%;
             animation: shimmer 1.5s infinite;
-            border-radius: 8px;
+            border-radius: 12px;
         }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-        @keyframes shimmer {
-            0% {
-                background-position: 200% 0;
-            }
+        .stat-card { background: var(--surface); border: 1px solid var(--border); }
 
-            100% {
-                background-position: -200% 0;
-            }
-        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 6px; }
 
-        .stat-card {
-            background: var(--card-solid);
-            border: 1px solid var(--border);
-        }
+        .progress-ring-circle { transition: stroke-dashoffset 0.6s ease; transform: rotate(-90deg); transform-origin: 50% 50%; }
 
-        ::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--text-muted);
-            border-radius: 4px;
-        }
-
-        .progress-ring-circle {
-            transition: stroke-dashoffset 0.6s ease;
-            transform: rotate(-90deg);
-            transform-origin: 50% 50%;
-        }
-
-        @media (max-width: 480px) {
-            .subject-btn-title {
-                font-size: 0.85rem;
-            }
-
-            .question-text {
-                font-size: 0.93rem !important;
-            }
-
-            .option-text {
-                font-size: 0.78rem !important;
-            }
-
-            .nav-btn {
-                font-size: 0.7rem !important;
-                padding: 0.75rem 0.25rem !important;
-            }
-        }
-
-        mjx-container {
-            display: inline-block !important;
-            margin: 0 2px;
-        }
+        mjx-container { display: inline-block !important; margin: 0 2px; }
     </style>
 </head>
 
 <body class="min-h-screen">
 
-    <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none"
-        style="max-width:340px;"></div>
+    <div id="toast-container" class="fixed top-3 left-3 right-3 sm:left-auto sm:right-4 sm:top-4 z-[100] flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
 
-    <div class="max-w-2xl mx-auto px-3 py-4 md:py-8 screen">
-        <header class="sticky top-2 z-40 glass-card rounded-2xl p-3 mb-5 flex items-center justify-between">
+    <div id="app" class="app mx-auto px-3 sm:px-4 pt-3 pb-6 md:pt-6 screen">
+        <header class="app-header sticky top-2 z-40 glass-card rounded-2xl p-2.5 pl-3 mb-4 md:mb-6 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 overflow-hidden">
                 <button id="back-home-btn" onclick="goHome()"
-                    class="hidden w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors"
-                    style="background:var(--card-solid);color:var(--text-sec);">
+                    class="btn-ghost hidden w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" aria-label="Orqaga">
                     <i class="icon-chevron-left" style="font-size:18px;"></i>
                 </button>
                 <div id="header-logo"
-                    class="w-9 h-9 rounded-lg flex items-center justify-center text-white shadow-md flex-shrink-0"
-                    style="background:var(--primary);">
+                    class="btn-primary w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0">
                     <i class="icon-book-open" style="font-size:16px;"></i>
                 </div>
                 <div class="overflow-hidden">
-                    <h1 class="font-extrabold text-sm md:text-base truncate" style="color:var(--text);">Testlar</h1>
-                    <p id="sub-title" class="text-[8px] md:text-[10px] uppercase font-bold tracking-tighter"
+                    <h1 class="font-extrabold text-[15px] md:text-base truncate leading-tight" style="color:var(--text);">KM Testlar</h1>
+                    <p id="sub-title" class="text-[11px] md:text-xs font-semibold truncate"
                         style="color:var(--text-muted);">
                         O'quv yilini tanlang
                     </p>
@@ -475,8 +340,7 @@
                     <span id="timer-value">00:00</span>
                 </div>
                 <button id="theme-btn" onclick="toggleTheme()"
-                    class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors"
-                    style="background:var(--card-solid);color:var(--text-sec);border:1px solid var(--border);">
+                    class="btn-ghost w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" aria-label="Tungi rejim">
                     <i id="theme-icon" class="icon-moon" style="font-size:16px;"></i>
                 </button>
                 <div id="quiz-badge"
@@ -489,12 +353,9 @@
 
         <!-- Academic Year Screen -->
         <div id="year-screen" class="animate-fade-up screen">
-            <div class="rounded-3xl p-5 md:p-8 relative overflow-hidden"
-                style="background:var(--card-solid);border:1px solid var(--border);box-shadow:var(--shadow-lg);">
-                <div class="absolute top-0 left-0 w-full h-1" style="background:var(--primary);"></div>
+            <div class="panel rounded-3xl p-5 md:p-7 relative overflow-hidden">
                 <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 rounded-xl flex items-center justify-center"
-                        style="background:var(--primary-glow);">
+                    <div class="title-icon w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0">
                         <i class="icon-calendar" style="font-size:20px;color:var(--primary);"></i>
                     </div>
                     <div>
@@ -502,18 +363,15 @@
                         <p class="text-xs" style="color:var(--text-muted);">Kerakli o'quv yilini tanlang</p>
                     </div>
                 </div>
-                <div class="space-y-3" id="year-buttons"></div>
+                <div id="year-buttons" class="menu-grid"></div>
             </div>
         </div>
 
         <!-- Student Info Screen -->
         <div id="student-screen" class="hidden screen">
-            <div class="rounded-3xl p-5 md:p-8 relative overflow-hidden"
-                style="background:var(--card-solid);border:1px solid var(--border);box-shadow:var(--shadow-lg);">
-                <div class="absolute top-0 left-0 w-full h-1" style="background:var(--primary);"></div>
+            <div class="panel rounded-3xl p-5 md:p-7 relative overflow-hidden">
                 <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 rounded-xl flex items-center justify-center"
-                        style="background:var(--primary-glow);">
+                    <div class="title-icon w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0">
                         <i class="icon-user" style="font-size:20px;color:var(--primary);"></i>
                     </div>
                     <div>
@@ -539,15 +397,13 @@
                     </div>
                     <p id="student-error" class="hidden text-xs font-semibold" style="color:var(--error);"></p>
                     <button type="submit"
-                        class="w-full py-3.5 rounded-xl text-center transition-all active:scale-95 text-sm font-bold flex items-center justify-center gap-2 text-white"
-                        style="background:var(--primary);">
+                        class="btn-primary w-full py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
                         Davom etish
                         <i class="icon-arrow-right" style="font-size:16px;"></i>
                     </button>
                 </form>
                 <button onclick="studentBack()"
-                    class="mt-3 w-full py-3.5 rounded-xl text-center transition-all active:scale-95 text-sm font-bold flex items-center justify-center gap-2"
-                    style="background:var(--bg);color:var(--text-sec);border:1px solid var(--border);">
+                    class="btn-ghost mt-3 w-full py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
                     <i class="icon-arrow-left" style="font-size:16px;"></i>
                     Orqaga qaytish
                 </button>
@@ -556,12 +412,9 @@
 
         <!-- Generic Navigation Screen (daraja, ta'lim shakli, kurs, yo'nalish, semestr) -->
         <div id="nav-screen" class="hidden screen">
-            <div class="rounded-3xl p-5 md:p-8 relative overflow-hidden"
-                style="background:var(--card-solid);border:1px solid var(--border);box-shadow:var(--shadow-lg);">
-                <div class="absolute top-0 left-0 w-full h-1" style="background:var(--primary);"></div>
+            <div class="panel rounded-3xl p-5 md:p-7 relative overflow-hidden">
                 <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 rounded-xl flex items-center justify-center"
-                        style="background:var(--primary-glow);">
+                    <div class="title-icon w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0">
                         <i id="nav-icon" class="icon-compass" style="font-size:20px;color:var(--primary);"></i>
                     </div>
                     <div>
@@ -569,10 +422,9 @@
                         <p id="nav-desc" class="text-xs" style="color:var(--text-muted);"></p>
                     </div>
                 </div>
-                <div id="nav-list" class="space-y-3"></div>
+                <div id="nav-list" class="menu-grid"></div>
                 <button onclick="navBack()"
-                    class="mt-5 w-full py-3.5 rounded-xl text-center transition-all active:scale-95 text-sm font-bold flex items-center justify-center gap-2"
-                    style="background:var(--bg);color:var(--text-sec);border:1px solid var(--border);">
+                    class="btn-ghost mt-5 w-full py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
                     <i class="icon-arrow-left" style="font-size:16px;"></i>
                     Orqaga qaytish
                 </button>
@@ -581,12 +433,9 @@
 
         <!-- Subjects Screen -->
         <div id="subjects-screen" class="hidden screen">
-            <div class="rounded-3xl p-5 md:p-8 relative overflow-hidden"
-                style="background:var(--card-solid);border:1px solid var(--border);box-shadow:var(--shadow-lg);">
-                <div class="absolute top-0 left-0 w-full h-1" style="background:var(--primary);"></div>
+            <div class="panel rounded-3xl p-5 md:p-7 relative overflow-hidden">
                 <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 rounded-xl flex items-center justify-center"
-                        style="background:var(--primary-glow);">
+                    <div class="title-icon w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0">
                         <i class="icon-book-marked" style="font-size:20px;color:var(--primary);"></i>
                     </div>
                     <div>
@@ -594,10 +443,9 @@
                         <p class="text-xs" style="color:var(--text-muted);">Testni boshlash uchun fanni tanlang</p>
                     </div>
                 </div>
-                <div id="subject-list" class="space-y-3"></div>
+                <div id="subject-list" class="menu-grid"></div>
                 <button onclick="navBack()"
-                    class="mt-5 w-full py-3.5 rounded-xl text-center transition-all active:scale-95 text-sm font-bold flex items-center justify-center gap-2"
-                    style="background:var(--bg);color:var(--text-sec);border:1px solid var(--border);">
+                    class="btn-ghost mt-5 w-full py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
                     <i class="icon-arrow-left" style="font-size:16px;"></i>
                     Orqaga qaytish
                 </button>
@@ -614,12 +462,9 @@
 
         <!-- Mode Screen -->
         <div id="mode-screen" class="hidden screen">
-            <div class="rounded-3xl p-5 md:p-8 relative overflow-hidden"
-                style="background:var(--card-solid);border:1px solid var(--border);box-shadow:var(--shadow-lg);">
-                <div class="absolute top-0 left-0 w-full h-1" style="background:var(--primary);"></div>
+            <div class="panel rounded-3xl p-5 md:p-7 relative overflow-hidden">
                 <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 rounded-xl flex items-center justify-center"
-                        style="background:var(--primary-glow);">
+                    <div class="title-icon w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0">
                         <i class="icon-grid" style="font-size:20px;color:var(--primary);"></i>
                     </div>
                     <div>
@@ -627,10 +472,9 @@
                         <p class="text-xs" style="color:var(--text-muted);">Qanday yechishni tanlang</p>
                     </div>
                 </div>
-                <div id="mode-buttons" class="space-y-3"></div>
+                <div id="mode-buttons" class="menu-grid"></div>
                 <button onclick="goBackToSubjects()"
-                    class="mt-5 w-full py-3.5 rounded-xl text-center transition-all active:scale-95 text-sm font-bold flex items-center justify-center gap-2"
-                    style="background:var(--bg);color:var(--text-sec);border:1px solid var(--border);">
+                    class="btn-ghost mt-5 w-full py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
                     <i class="icon-arrow-left" style="font-size:16px;"></i>
                     Orqaga qaytish
                 </button>
@@ -639,12 +483,9 @@
 
         <!-- Variant Selection Screen (only for variant mode) -->
         <div id="variant-selection-screen" class="hidden screen">
-            <div class="rounded-3xl p-5 md:p-8 relative overflow-hidden"
-                style="background:var(--card-solid);border:1px solid var(--border);box-shadow:var(--shadow-lg);">
-                <div class="absolute top-0 left-0 w-full h-1" style="background:var(--primary);"></div>
+            <div class="panel rounded-3xl p-5 md:p-7 relative overflow-hidden">
                 <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 rounded-xl flex items-center justify-center"
-                        style="background:var(--primary-glow);">
+                    <div class="title-icon w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0">
                         <i class="icon-layers" style="font-size:20px;color:var(--primary);"></i>
                     </div>
                     <div>
@@ -652,7 +493,7 @@
                         <p id="variant-subtitle" class="text-xs" style="color:var(--text-muted);">Istalgan bo'limni tanlab yeching</p>
                     </div>
                 </div>
-                <div class="rounded-2xl p-4 mb-4 space-y-3" style="background:var(--bg);border:1px solid var(--border);">
+                <div class="rounded-2xl p-4 mb-4 space-y-3" style="background:var(--surface);border:1px solid var(--border);">
                     <div class="flex items-center justify-between gap-3">
                         <label for="part-size" class="text-xs font-bold" style="color:var(--text-sec);">Har bir bo'limda</label>
                         <select id="part-size" onchange="onPartSizeChange()"
@@ -670,7 +511,7 @@
                         <input type="checkbox" id="shuffle-toggle" onchange="saveVariantPrefs()" class="w-5 h-5 cursor-pointer" style="accent-color:var(--primary);">
                     </label>
                     <div>
-                        <div class="text-xs font-bold mb-1.5" style="color:var(--text-sec);">Yoki o'zingiz oraliq kiriting</div>
+                        <div id="range-label" class="text-xs font-bold mb-1.5" style="color:var(--text-sec);">Yoki o'zingiz oraliq kiriting</div>
                         <div class="flex items-center gap-2">
                             <input id="range-from" type="number" min="1" inputmode="numeric" placeholder="dan" aria-label="Boshlang'ich savol raqami"
                                 onkeydown="if(event.key==='Enter')startCustomRange()"
@@ -680,15 +521,13 @@
                                 onkeydown="if(event.key==='Enter')startCustomRange()"
                                 class="student-input w-full min-w-0 px-2 py-2 rounded-lg text-sm font-bold text-center outline-none">
                             <button onclick="startCustomRange()"
-                                class="px-4 py-2 rounded-lg text-sm font-bold text-white flex-shrink-0 transition-all active:scale-95"
-                                style="background:var(--primary);">Boshlash</button>
+                                class="btn-primary px-4 py-2.5 rounded-lg text-sm font-bold flex-shrink-0">Boshlash</button>
                         </div>
                     </div>
                 </div>
-                <div id="variant-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                <div id="variant-buttons" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
                 <button onclick="goBackToMode()"
-                    class="mt-5 w-full py-3.5 rounded-xl text-center transition-all active:scale-95 text-sm font-bold flex items-center justify-center gap-2"
-                    style="background:var(--bg);color:var(--text-sec);border:1px solid var(--border);">
+                    class="btn-ghost mt-5 w-full py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
                     <i class="icon-arrow-left" style="font-size:16px;"></i>
                     Orqaga qaytish
                 </button>
@@ -696,43 +535,92 @@
         </div>
 
         <!-- Quiz Screen -->
-        <div id="quiz-screen" class="hidden space-y-3 screen">
-            <!-- Progress bar -->
-            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--border);">
-                <div id="progress-bar" class="h-full rounded-full transition-all duration-500 ease-out"
-                    style="width:0%;background:var(--primary);"></div>
+        <div id="quiz-screen" class="hidden screen">
+            <div class="quiz-layout">
+                <section class="quiz-main space-y-3 md:space-y-4">
+                    <div class="flex items-center justify-between gap-3 text-xs font-bold" style="color:var(--text-muted);">
+                        <span>Savol <span id="q-num" style="color:var(--text);">1</span> / <span id="q-total">0</span></span>
+                        <span id="q-answered">0 ta javob berildi</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full overflow-hidden" style="background:var(--track);">
+                        <div id="progress-bar" class="h-full rounded-full transition-all duration-500 ease-out"
+                            style="width:0%;background:var(--primary);"></div>
+                    </div>
+
+                    <!-- Savol karta -->
+                    <div id="question-card" class="panel rounded-2xl p-5 md:p-7 min-h-[96px] flex items-center">
+                        <h3 id="question-text" class="question-text font-bold" style="color:var(--text);"></h3>
+                    </div>
+
+                    <!-- Variantlar -->
+                    <div id="options-container" class="grid gap-2.5 md:gap-3"></div>
+
+                    <!-- Fikr-mulohaza -->
+                    <div id="feedback" class="hidden rounded-xl text-center font-bold text-sm px-3 py-2.5"></div>
+
+                    <!-- Kompyuter: oldingi / keyingi -->
+                    <div class="desk-nav hidden lg:flex items-center gap-3 pt-1">
+                        <button onclick="prevQuestion()" class="btn-ghost px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2">
+                            <i class="icon-arrow-left" style="font-size:16px;"></i> Oldingi
+                        </button>
+                        <span class="flex-1 text-center text-[11px] font-semibold" style="color:var(--text-muted);">
+                            <kbd>←</kbd> <kbd>→</kbd> savollar &nbsp;·&nbsp; <kbd>1</kbd>–<kbd>4</kbd> javob
+                        </span>
+                        <button onclick="nextQuestion()" class="next-btn btn-primary px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2">
+                            <span class="next-label">Keyingi</span> <i class="icon-arrow-right" style="font-size:16px;"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Savollar paneli: kompyuterda o'ng tomonda, telefonda pastdan ochiladi -->
+                <div id="side-backdrop" class="side-backdrop" onclick="toggleQuestionPanel(false)"></div>
+                <aside id="quiz-side" class="quiz-side panel rounded-3xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-extrabold text-sm" style="color:var(--text);">Savollar</h4>
+                        <button onclick="toggleQuestionPanel(false)" class="lg:hidden w-8 h-8 rounded-lg flex items-center justify-center btn-ghost" aria-label="Yopish">
+                            <i class="icon-x" style="font-size:16px;"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+                        <div class="stat-card rounded-xl py-2">
+                            <div id="side-correct" class="text-base font-black" style="color:var(--success);">0</div>
+                            <div class="text-[10px] font-bold" style="color:var(--text-muted);">To'g'ri</div>
+                        </div>
+                        <div class="stat-card rounded-xl py-2">
+                            <div id="side-wrong" class="text-base font-black" style="color:var(--error);">0</div>
+                            <div class="text-[10px] font-bold" style="color:var(--text-muted);">Xato</div>
+                        </div>
+                        <div class="stat-card rounded-xl py-2">
+                            <div id="side-left" class="text-base font-black" style="color:var(--text-sec);">0</div>
+                            <div class="text-[10px] font-bold" style="color:var(--text-muted);">Qoldi</div>
+                        </div>
+                    </div>
+                    <div id="nav-dots" class="nav-grid"></div>
+                    <button id="finish-early-btn" onclick="toggleQuestionPanel(false);checkAndFinishQuiz()"
+                        class="nav-btn btn-danger w-full mt-3 py-3 rounded-xl font-bold text-sm">
+                        Testni yakunlash
+                    </button>
+                </aside>
             </div>
 
-            <!-- Savol karta -->
-            <div id="question-card" class="rounded-2xl p-5 md:p-6 min-h-[90px] flex items-center"
-                style="background:var(--card-solid);border:1px solid var(--border);box-shadow:var(--shadow);">
-                <h3 id="question-text" class="question-text text-base md:text-lg font-bold leading-tight"
-                    style="color:var(--text);"></h3>
-            </div>
-
-            <!-- Variantlar -->
-            <div id="options-container" class="grid gap-2.5"></div>
-
-            <!-- Fikr-mulohaza -->
-            <div id="feedback" class="hidden rounded-xl text-center font-bold text-sm px-3 py-2.5"></div>
-
-            <!-- Navigator nuqtalar -->
-            <div id="nav-dots" class="flex gap-2.5 overflow-x-auto py-3 px-1 w-full snap-x"></div>
-
-            <!-- Tugmalar -->
-            <div class="flex flex-row gap-2.5 mt-2">
-                <button id="finish-early-btn" onclick="checkAndFinishQuiz()"
-                    class="nav-btn w-full py-3.5 rounded-xl font-bold text-xs md:text-sm transition-all active:scale-95"
-                    style="background:var(--error-bg);color:var(--error);border:1px solid rgba(220,38,38,0.15);">
-                    Testni yakunlash
+            <!-- Telefon: pastki boshqaruv paneli -->
+            <div class="mobile-bar lg:hidden">
+                <button onclick="prevQuestion()" class="btn-ghost mb-btn" aria-label="Oldingi savol">
+                    <i class="icon-arrow-left" style="font-size:20px;"></i>
+                </button>
+                <button onclick="toggleQuestionPanel(true)" class="btn-ghost mb-mid">
+                    <i class="icon-layout-grid" style="font-size:16px;"></i>
+                    <span><span id="mb-num">1</span>/<span id="mb-total">0</span></span>
+                </button>
+                <button onclick="nextQuestion()" class="next-btn btn-primary mb-btn mb-next" aria-label="Keyingi savol">
+                    <span class="next-label">Keyingi</span> <i class="icon-arrow-right" style="font-size:18px;"></i>
                 </button>
             </div>
         </div>
 
         <!-- Result Screen -->
         <div id="result-screen" class="hidden screen">
-            <div class="rounded-3xl p-6 md:p-10 text-center relative overflow-hidden"
-                style="background:var(--card-solid);border:1px solid var(--border);box-shadow:var(--shadow-lg);">
+            <div class="panel rounded-3xl p-6 md:p-10 text-center relative overflow-hidden">
                 <div class="absolute top-0 left-0 w-full h-1.5"
                     style="background:linear-gradient(90deg,var(--primary),var(--accent));"></div>
 
@@ -775,24 +663,20 @@
 
                 <div id="result-extra-btns" class="grid gap-2.5 mb-2.5">
                     <button id="next-part-btn" onclick="startNextPart()"
-                        class="hidden py-3 rounded-xl font-bold text-sm text-white transition-all active:scale-95"
-                        style="background:var(--primary);">
+                        class="btn-primary hidden py-3.5 rounded-xl font-bold text-sm">
                         Keyingi bo'lim <i class="icon-arrow-right" style="font-size:14px;"></i>
                     </button>
                     <button id="retry-wrong-btn" onclick="retryWrongAnswers()"
-                        class="hidden py-3 rounded-xl font-bold text-sm transition-all active:scale-95"
-                        style="background:var(--error-bg);color:var(--error);border:1px solid rgba(220,38,38,0.15);">
+                        class="btn-danger hidden py-3.5 rounded-xl font-bold text-sm">
                         <i class="icon-rotate-ccw" style="font-size:14px;"></i> Xatolarni qayta yechish
                     </button>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
                     <button onclick="restartQuiz()"
-                        class="py-3 rounded-xl font-bold text-sm text-white transition-all active:scale-95"
-                        style="background:var(--text);">
+                        class="btn-ghost py-3.5 rounded-xl font-bold text-sm">
                         <i class="icon-rotate-ccw" style="font-size:14px;"></i> Qayta
                     </button>
-                    <button onclick="goHome()" class="py-3 rounded-xl font-bold text-sm transition-all active:scale-95"
-                        style="background:var(--bg);color:var(--text-sec);border:1px solid var(--border);">
+                    <button onclick="goHome()" class="btn-ghost py-3.5 rounded-xl font-bold text-sm">
                         <i class="icon-home" style="font-size:14px;"></i> Menyu
                     </button>
                 </div>
@@ -1280,6 +1164,9 @@
             el.classList.remove('hidden');
             el.className = el.className.replace(/animate-\w+/g, '');
             el.classList.add(animClass, 'screen');
+            document.getElementById('app').classList.toggle('wide', id === 'quiz-screen');
+            if (id !== 'quiz-screen') toggleQuestionPanel(false);
+            window.scrollTo(0, 0);
         }
 
         function updateHeader(showBack, backAction, subtitle, showBadge = false, showTimer = false) {
@@ -1305,12 +1192,12 @@
                 `menu-card w-full p-4 rounded-2xl text-left transition-all active:scale-95 flex items-center justify-between group animate-fade-up stagger-${Math.min(index + 1, 8)}`;
             btn.innerHTML = `
                 <div class="flex items-center gap-3 pr-3 overflow-hidden">
-                    <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--primary-glow);">
-                        <i class="${iconClass}" style="font-size:18px;color:var(--primary);"></i>
+                    <div class="title-icon w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="${iconClass}"></i>
                     </div>
                     <div class="overflow-hidden">
-                        <h3 class="subject-btn-title font-bold truncate transition-colors leading-tight" style="color:var(--text);">${title}</h3>
-                        <p class="text-[10px] mt-0.5 truncate" style="color:var(--text-muted);">${subtitle}</p>
+                        <h3 class="subject-btn-title font-bold text-[15px] line-clamp-2 leading-snug" style="color:var(--text);">${title}</h3>
+                        <p class="text-xs mt-0.5 line-clamp-2 leading-snug" style="color:var(--text-muted);">${subtitle}</p>
                     </div>
                 </div>
                 <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform group-hover:translate-x-0.5" style="background:var(--bg);color:var(--text-muted);">
@@ -1695,7 +1582,7 @@
                     showModal(
                         "Vaqt tugadi!",
                         "Test uchun ajratilgan 35 daqiqa o'z nihoyasiga yetdi. Natijalar hisoblanmoqda...",
-                        [{ text: "Natijani ko'rish", styleClass: "background:var(--primary);color:#fff;", action: finishQuiz }]
+                        [{ text: "Natijani ko'rish", styleClass: "background:var(--primary);color:var(--on-primary);", action: finishQuiz }]
                     );
                 }
             }, 1000);
@@ -1776,7 +1663,7 @@
             showModal(
                 "Test mavjud emas",
                 `${where}<b>${fixUzbekChars(subjectName)}</b> fanidan testlar topilmadi.`,
-                [{ text: "Tushunarli", styleClass: "background:var(--primary);color:#fff;", action: null }]
+                [{ text: "Tushunarli", styleClass: "background:var(--primary);color:var(--on-primary);", action: null }]
             );
         }
 
@@ -1855,7 +1742,9 @@
             const rf = document.getElementById('range-from');
             const rt = document.getElementById('range-to');
             rf.max = rt.max = total;
-            rt.placeholder = `gacha (${total})`;
+            rf.placeholder = '1';
+            rt.placeholder = String(total);
+            document.getElementById('range-label').innerText = `Yoki o'zingiz oraliq kiriting (1–${total})`;
 
             const container = document.getElementById('variant-buttons');
             container.innerHTML = '';
@@ -1946,7 +1835,6 @@
             if (withTimer) startTimer();
             renderNavDots();
             showQuestion();
-            showToast(`${quizQuestions.length} ta savol yuklandi`, 'success');
         }
 
         function goBackToVariantSelection() {
@@ -2060,7 +1948,7 @@
             container.innerHTML = '';
             quizQuestions.forEach((_, i) => {
                 const dot = document.createElement('div');
-                dot.className = 'nav-dot snap-center';
+                dot.className = 'nav-dot';
                 dot.innerText = i + 1;
                 dot.title = `Savol ${i + 1}`;
                 dot.onclick = () => jumpToQuestion(i);
@@ -2072,15 +1960,51 @@
         function updateNavDots() {
             const dots = document.querySelectorAll('.nav-dot');
             dots.forEach((dot, i) => {
-                dot.className = 'nav-dot snap-center';
+                dot.className = 'nav-dot';
                 if (i === currentIndex) dot.classList.add('active');
                 else if (userAnswers[i] !== null) {
                     dot.classList.add(userAnswers[i] === quizQuestions[i].correct ? 'answered-correct' :
                         'answered-wrong');
                 }
             });
+            // Faol raqamni panel ichida ko'rinadigan joyga suramiz (sahifani o'zini surmasdan)
             const activeDot = document.querySelector('.nav-dot.active');
-            if (activeDot) activeDot.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            const grid = document.getElementById('nav-dots');
+            if (activeDot && grid.clientHeight) {
+                const top = activeDot.offsetTop - grid.offsetTop;
+                if (top < grid.scrollTop || top + activeDot.offsetHeight > grid.scrollTop + grid.clientHeight) {
+                    grid.scrollTop = top - grid.clientHeight / 2 + activeDot.offsetHeight / 2;
+                }
+            }
+            updateQuizStats();
+        }
+
+        function updateQuizStats() {
+            const total = quizQuestions.length;
+            let correct = 0, wrong = 0;
+            userAnswers.forEach((a, i) => {
+                if (a === null) return;
+                if (a === quizQuestions[i].correct) correct++; else wrong++;
+            });
+            const answered = correct + wrong;
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+            set('side-correct', correct);
+            set('side-wrong', wrong);
+            set('side-left', total - answered);
+            set('q-num', currentIndex + 1);
+            set('mb-num', currentIndex + 1);
+            set('q-total', total);
+            set('mb-total', total);
+            set('q-answered', `${answered} ta javob berildi`);
+            document.getElementById('progress-bar').style.width = (total ? (answered / total) * 100 : 0) + '%';
+            const isLast = currentIndex >= total - 1;
+            document.querySelectorAll('.next-label').forEach(el => { el.innerText = isLast ? 'Yakunlash' : 'Keyingi'; });
+        }
+
+        function toggleQuestionPanel(open) {
+            document.getElementById('quiz-side').classList.toggle('open', open);
+            document.getElementById('side-backdrop').classList.toggle('open', open);
+            if (open) updateNavDots();
         }
 
         function jumpToQuestion(index) {
@@ -2098,7 +2022,6 @@
             const data = quizQuestions[currentIndex];
             const userAnswer = userAnswers[currentIndex];
             document.getElementById('current-badge').innerText = currentIndex + 1;
-            document.getElementById('progress-bar').style.width = ((currentIndex / quizQuestions.length) * 100) + '%';
             document.getElementById('question-text').innerHTML = data.q;
 
             const qCard = document.getElementById('question-card');
@@ -2112,12 +2035,11 @@
             data.options.forEach((opt, i) => {
                 const btn = document.createElement('button');
                 btn.className =
-                    `option-btn w-full text-left p-3.5 rounded-xl font-semibold text-sm flex items-center gap-3 animate-fade-up stagger-${Math.min(i + 1, 8)}`;
+                    `option-btn w-full text-left px-3.5 py-3 md:px-4 md:py-3.5 rounded-2xl flex items-center gap-3 animate-fade-up stagger-${Math.min(i + 1, 8)}`;
                 btn.dataset.value = opt;
                 btn.innerHTML = `
-                    <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold flex-shrink-0 text-xs"
-                        style="background:var(--bg);color:var(--text-muted);border:1px solid var(--border);">${letters[i]}</span>
-                    <span class="flex-1 leading-tight option-text">${opt}</span>
+                    <span class="opt-letter">${letters[i]}</span>
+                    <span class="flex-1 option-text">${opt}</span>
                 `;
                 if (userAnswer !== null) {
                     btn.disabled = false;
@@ -2198,8 +2120,6 @@
             });
             showFeedback(isCorrect ? "To'g'ri! 🌟" : "Noto'g'ri ❌", isCorrect ? 'correct' : 'error');
             updateNavDots();
-            const answeredCount = userAnswers.filter(a => a !== null).length;
-            document.getElementById('progress-bar').style.width = ((answeredCount / quizQuestions.length) * 100) + '%';
             autoAdvanceTimeout = setTimeout(() => {
                 actionLock = true;
                 if (currentIndex < quizQuestions.length - 1) {
@@ -2235,7 +2155,7 @@
                     `${quizQuestions.length} ta savoldan <b>${unanswered}</b> tasiga javob berilmagan.<br><span style="color:var(--text-muted);font-size:11px;">Savollar: ${displayNums}</span><br>Haqiqatan ham yakunlamoqchimisiz?`,
                     [
                         { text: "Davom etish", styleClass: "background:var(--bg);color:var(--text-sec);border:1px solid var(--border);", action: null },
-                        { text: "Yakunlash", styleClass: "background:var(--primary);color:#fff;", action: finishQuiz }
+                        { text: "Yakunlash", styleClass: "background:var(--primary);color:var(--on-primary);", action: finishQuiz }
                     ]
                 );
             } else { finishQuiz(); }
@@ -2361,6 +2281,8 @@
             document.addEventListener('keydown', (e) => {
                 if (document.getElementById('quiz-screen').classList.contains('hidden')) return;
                 if (!document.getElementById('custom-modal').classList.contains('hidden')) return;
+                if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+                if (e.key === 'Escape') { toggleQuestionPanel(false); return; }
                 if (e.key === 'ArrowRight' || e.key === 'd') { e.preventDefault(); if (actionLock) return;
                     nextQuestion(); } else if (e.key === 'ArrowLeft' || e.key === 'a') { e.preventDefault(); if (
                         actionLock) return;
@@ -2380,7 +2302,8 @@
         }
 
         function handleSwipe() { const diff = touchStartX - touchEndX;
-            const threshold = 60; if (Math.abs(diff) < threshold) return; if (document.getElementById('quiz-screen')
+            const threshold = 60; if (Math.abs(diff) < threshold) return;
+            if (document.getElementById('quiz-side').classList.contains('open')) return; if (document.getElementById('quiz-screen')
                 .classList.contains('hidden')) return; if (actionLock) return; if (diff > 0) { nextQuestion(); } else {
                 prevQuestion(); } }
     </script>
