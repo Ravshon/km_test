@@ -624,7 +624,7 @@
                     </div>
                     <div>
                         <h2 class="text-lg md:text-xl font-extrabold" style="color:var(--text);">Test rejimi</h2>
-                        <p class="text-xs" style="color:var(--text-muted);">Variantlar yoki Imtixon shaklini tanlang</p>
+                        <p class="text-xs" style="color:var(--text-muted);">Qanday yechishni tanlang</p>
                     </div>
                 </div>
                 <div id="mode-buttons" class="space-y-3"></div>
@@ -648,11 +648,44 @@
                         <i class="icon-layers" style="font-size:20px;color:var(--primary);"></i>
                     </div>
                     <div>
-                        <h2 class="text-lg md:text-xl font-extrabold" style="color:var(--text);">Variant tanlang</h2>
-                        <p class="text-xs" style="color:var(--text-muted);">4 ta variantdan birini tanlang</p>
+                        <h2 class="text-lg md:text-xl font-extrabold" style="color:var(--text);">Bo'limni tanlang</h2>
+                        <p id="variant-subtitle" class="text-xs" style="color:var(--text-muted);">Istalgan bo'limni tanlab yeching</p>
                     </div>
                 </div>
-                <div id="variant-buttons" class="space-y-3"></div>
+                <div class="rounded-2xl p-4 mb-4 space-y-3" style="background:var(--bg);border:1px solid var(--border);">
+                    <div class="flex items-center justify-between gap-3">
+                        <label for="part-size" class="text-xs font-bold" style="color:var(--text-sec);">Har bir bo'limda</label>
+                        <select id="part-size" onchange="onPartSizeChange()"
+                            class="student-input rounded-lg px-3 py-2 text-sm font-bold outline-none">
+                            <option value="10">10 ta savol</option>
+                            <option value="20">20 ta savol</option>
+                            <option value="25">25 ta savol</option>
+                            <option value="30">30 ta savol</option>
+                            <option value="50">50 ta savol</option>
+                            <option value="100">100 ta savol</option>
+                        </select>
+                    </div>
+                    <label for="shuffle-toggle" class="flex items-center justify-between gap-3 cursor-pointer">
+                        <span class="text-xs font-bold" style="color:var(--text-sec);">Savollar tartibini aralashtirish</span>
+                        <input type="checkbox" id="shuffle-toggle" onchange="saveVariantPrefs()" class="w-5 h-5 cursor-pointer" style="accent-color:var(--primary);">
+                    </label>
+                    <div>
+                        <div class="text-xs font-bold mb-1.5" style="color:var(--text-sec);">Yoki o'zingiz oraliq kiriting</div>
+                        <div class="flex items-center gap-2">
+                            <input id="range-from" type="number" min="1" inputmode="numeric" placeholder="dan" aria-label="Boshlang'ich savol raqami"
+                                onkeydown="if(event.key==='Enter')startCustomRange()"
+                                class="student-input w-full min-w-0 px-2 py-2 rounded-lg text-sm font-bold text-center outline-none">
+                            <span class="font-bold" style="color:var(--text-muted);">–</span>
+                            <input id="range-to" type="number" min="1" inputmode="numeric" placeholder="gacha" aria-label="Oxirgi savol raqami"
+                                onkeydown="if(event.key==='Enter')startCustomRange()"
+                                class="student-input w-full min-w-0 px-2 py-2 rounded-lg text-sm font-bold text-center outline-none">
+                            <button onclick="startCustomRange()"
+                                class="px-4 py-2 rounded-lg text-sm font-bold text-white flex-shrink-0 transition-all active:scale-95"
+                                style="background:var(--primary);">Boshlash</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="variant-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
                 <button onclick="goBackToMode()"
                     class="mt-5 w-full py-3.5 rounded-xl text-center transition-all active:scale-95 text-sm font-bold flex items-center justify-center gap-2"
                     style="background:var(--bg);color:var(--text-sec);border:1px solid var(--border);">
@@ -740,6 +773,18 @@
                         id="best-score-val">0%</span>
                 </div>
 
+                <div id="result-extra-btns" class="grid gap-2.5 mb-2.5">
+                    <button id="next-part-btn" onclick="startNextPart()"
+                        class="hidden py-3 rounded-xl font-bold text-sm text-white transition-all active:scale-95"
+                        style="background:var(--primary);">
+                        Keyingi bo'lim <i class="icon-arrow-right" style="font-size:14px;"></i>
+                    </button>
+                    <button id="retry-wrong-btn" onclick="retryWrongAnswers()"
+                        class="hidden py-3 rounded-xl font-bold text-sm transition-all active:scale-95"
+                        style="background:var(--error-bg);color:var(--error);border:1px solid rgba(220,38,38,0.15);">
+                        <i class="icon-rotate-ccw" style="font-size:14px;"></i> Xatolarni qayta yechish
+                    </button>
+                </div>
                 <div class="grid grid-cols-2 gap-2.5">
                     <button onclick="restartQuiz()"
                         class="py-3 rounded-xl font-bold text-sm text-white transition-all active:scale-95"
@@ -794,7 +839,9 @@
 
         // ===== Statistika (Google Sheets) =====
         // Apps Script "Web app" manzili (…/exec). Bo'sh bo'lsa, statistika yuborilmaydi.
-        const STATS_URL = 'https://script.google.com/macros/s/AKfycbxXLNSVWIi7FrsuE1fDoIk_Y_YGHmNSfdM_1flC3KFeCbeZ4mnNgPzG0dWBXPUrS4eAFA/exec';
+        // O'z statistikangizni yig'moqchi bo'lsangiz, tools/statistika-apps-script.gs ni o'z Google
+        // hisobingizda joylab, uning /exec manzilini shu yerga qo'ying.
+        const STATS_URL = '';
 
         let attemptId = '';
         let attemptStartedAt = 0;
@@ -848,7 +895,7 @@
                 attemptId,
                 deviceId: getDeviceId(),
                 subject: currentSubject,
-                mode: quizMode === 'variant' ? `Variant (${currentPartIndex + 1}-variant)` : 'Imtihon',
+                mode: modeLabel(),
                 total: quizQuestions.length
             }, attemptContext()));
         }
@@ -861,7 +908,7 @@
                 attemptId,
                 deviceId: getDeviceId(),
                 subject: currentSubject,
-                mode: quizMode === 'variant' ? `Variant (${currentPartIndex + 1}-variant)` : 'Imtihon',
+                mode: modeLabel(),
                 total, correct, wrong, unanswered, percent,
                 durationSec: Math.round((Date.now() - attemptStartedAt) / 1000)
             }, attemptContext()));
@@ -1114,6 +1161,9 @@
         let quizMode = 'exam';
         let variantParts = [];
         let currentPartIndex = -1;
+        let subjectQuestions = []; // tanlangan fanning barcha savollari (asl tartibda)
+        let currentRange = null;   // { from, to, label } — hozir yechilayotgan oraliq
+        let isRetryRun = false;    // "Xatolarni qayta yechish" rejimi
 
         let timerInterval = null;
         const TIME_LIMIT = 35 * 60;
@@ -1594,17 +1644,15 @@
             const modeContainer = document.getElementById('mode-buttons');
             modeContainer.innerHTML = '';
             const modes = [
-                { name: 'Variantlar', desc: 'Test 4 ta variantga bo‘linadi (vaqt cheklanmagan)', icon: 'icon-grid' },
-                { name: 'Imtixon', desc: 'Barcha savollar bir ekranda (35 daqiqa)', icon: 'icon-edit-3' }
+                { name: "Bo'limlab yechish", desc: "Barcha savollar bo'limlarga bo'linadi — istalganini tanlang", icon: 'icon-grid',
+                    run: () => startVariantMode(pendingSubject) },
+                { name: 'Barcha savollar', desc: "Hamma savollar ketma-ket (vaqt cheklanmagan)", icon: 'icon-list-ordered',
+                    run: () => startQuiz(pendingSubject, 'all') },
+                { name: 'Imtihon', desc: "Tasodifiy 35 ta savol (35 daqiqa)", icon: 'icon-edit-3',
+                    run: () => startQuiz(pendingSubject, 'exam') }
             ];
             modes.forEach((m, i) => {
-                modeContainer.appendChild(createMenuCard(m.name, m.desc, m.icon, () => {
-                    if (m.name === 'Variantlar') {
-                        startVariantMode(pendingSubject);
-                    } else {
-                        startQuiz(pendingSubject, 'exam');
-                    }
-                }, i));
+                modeContainer.appendChild(createMenuCard(m.name, m.desc, m.icon, m.run, i));
             });
         }
 
@@ -1704,35 +1752,90 @@
             throw new Error('Fayl topilmadi');
         }
 
+        // ===== Savollarni yuklash va tanlab yechish =====
+        function shuffleArray(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        async function loadSubjectQuestions(subjectName) {
+            const data = await fetchSubjectData(currentDirection, currentSemester, subjectName);
+            const rawQuestions = extractQuestions(data);
+            if (rawQuestions.length === 0) throw new Error("Savollar topilmadi");
+            const allQuestions = rawQuestions.map(normalizeQuestion).filter(q => q !== null);
+            if (allQuestions.length === 0) throw new Error("Savollar o'qilmadi");
+            return allQuestions;
+        }
+
+        function showLoadError(subjectName) {
+            const where = currentDirection ? `<b>${fixUzbekChars(currentDirection)}</b> yo'nalishida ` : '';
+            showModal(
+                "Test mavjud emas",
+                `${where}<b>${fixUzbekChars(subjectName)}</b> fanidan testlar topilmadi.`,
+                [{ text: "Tushunarli", styleClass: "background:var(--primary);color:#fff;", action: null }]
+            );
+        }
+
+        function modeLabel() {
+            if (isRetryRun) return 'Xatolar ustida ishlash';
+            if (quizMode === 'variant' && currentRange) return `Bo'lim (${currentRange.from}-${currentRange.to})`;
+            if (quizMode === 'all') return 'Barcha savollar';
+            return 'Imtihon';
+        }
+
+        function subjectStorageKey() {
+            return getYearFolder() === '2025-2026'
+                ? `best_${currentDegree}_${currentDirection}_${currentSemester}_${currentSubject}`
+                : `best_${getYearFolder()}_${navPath.join('_')}_${currentSubject}`;
+        }
+
+        function rangeStorageKey(from, to) {
+            return `${subjectStorageKey()}_r${from}-${to}`;
+        }
+
+        function getPartSize() {
+            const v = parseInt(localStorage.getItem('km_part_size') || '25', 10);
+            return [10, 20, 25, 30, 50, 100].includes(v) ? v : 25;
+        }
+
+        function getShufflePref() {
+            return localStorage.getItem('km_shuffle') === '1';
+        }
+
+        function saveVariantPrefs() {
+            localStorage.setItem('km_shuffle', document.getElementById('shuffle-toggle').checked ? '1' : '0');
+        }
+
+        function onPartSizeChange() {
+            localStorage.setItem('km_part_size', document.getElementById('part-size').value);
+            buildVariantParts();
+            showVariantSelectionScreen();
+        }
+
+        function buildVariantParts() {
+            const size = getPartSize();
+            variantParts = [];
+            for (let from = 1; from <= subjectQuestions.length; from += size) {
+                variantParts.push({ from, to: Math.min(from + size - 1, subjectQuestions.length) });
+            }
+        }
+
         async function startVariantMode(subjectName) {
             currentSubject = subjectName;
             quizMode = 'variant';
             const spinner = document.getElementById('loading-spinner');
             spinner.classList.remove('hidden');
             try {
-                let data = await fetchSubjectData(currentDirection, currentSemester, subjectName);
-                let rawQuestions = extractQuestions(data);
-                if (rawQuestions.length === 0) throw new Error("Savollar topilmadi");
-
-                let allQuestions = [...rawQuestions].map(normalizeQuestion).filter(q => q !== null);
-                if (allQuestions.length === 0) throw new Error("Savollar o'qilmadi");
-                // 💥 Tasodifiy aralashtirish olib tashlandi – variantlar barqaror tartibda bo'ladi
-
-                const partCount = Math.min(4, allQuestions.length);
-                const partSize = Math.ceil(allQuestions.length / partCount);
-                variantParts = [];
-                for (let i = 0; i < partCount; i++) {
-                    variantParts.push(allQuestions.slice(i * partSize, Math.min((i + 1) * partSize, allQuestions.length)));
-                }
-
+                subjectQuestions = await loadSubjectQuestions(subjectName);
+                buildVariantParts();
                 showVariantSelectionScreen();
             } catch (error) {
                 console.error("Xatolik:", error);
-                showModal(
-                    "Test mavjud emas",
-                    `<b>${fixUzbekChars(currentDirection)}</b> yo'nalishida <b>${fixUzbekChars(subjectName)}</b> fanidan testlar topilmadi.`,
-                    [{ text: "Tushunarli", styleClass: "background:var(--primary);color:#fff;", action: null }]
-                );
+                showLoadError(subjectName);
                 goBackToSubjects();
             } finally {
                 spinner.classList.add('hidden');
@@ -1740,47 +1843,117 @@
         }
 
         function showVariantSelectionScreen() {
+            quizMode = 'variant';
+            isRetryRun = false;
             showScreen('variant-selection-screen');
-            updateHeader(true, goBackToMode, `${fixUzbekChars(currentSubject)} - Variant tanlang`);
+            updateHeader(true, goBackToMode, `${fixUzbekChars(currentSubject)} - Bo'lim tanlang`);
+            const total = subjectQuestions.length;
+            document.getElementById('variant-subtitle').innerText =
+                `Jami ${total} ta savol · ${variantParts.length} ta bo'lim`;
+            document.getElementById('part-size').value = String(getPartSize());
+            document.getElementById('shuffle-toggle').checked = getShufflePref();
+            const rf = document.getElementById('range-from');
+            const rt = document.getElementById('range-to');
+            rf.max = rt.max = total;
+            rt.placeholder = `gacha (${total})`;
+
             const container = document.getElementById('variant-buttons');
             container.innerHTML = '';
+            let doneCount = 0;
             variantParts.forEach((part, idx) => {
-                container.appendChild(createMenuCard(
-                    `${idx + 1}-variant`,
-                    `${part.length} ta savol`,
-                    'icon-file-text',
-                    () => selectVariantPart(idx),
-                    idx
-                ));
+                const best = localStorage.getItem(rangeStorageKey(part.from, part.to));
+                const bestNum = best === null ? null : parseInt(best, 10);
+                if (bestNum !== null) doneCount++;
+                let statusColor = 'var(--text-muted)';
+                let statusText = 'Yechilmagan';
+                if (bestNum !== null) {
+                    statusText = `Eng yaxshi: ${bestNum}%`;
+                    statusColor = bestNum >= 85 ? 'var(--success)' : bestNum < 50 ? 'var(--error)' : 'var(--primary)';
+                }
+                const btn = document.createElement('button');
+                btn.className = `menu-card p-3 rounded-2xl text-left transition-all active:scale-95 animate-fade-up stagger-${Math.min(idx + 1, 8)}`;
+                if (bestNum !== null) btn.style.borderColor = statusColor;
+                btn.innerHTML = `
+                    <div class="font-extrabold text-sm" style="color:var(--text);">${idx + 1}-bo'lim</div>
+                    <div class="text-[11px] font-semibold mt-0.5" style="color:var(--text-sec);">${part.from}–${part.to}-savollar</div>
+                    <div class="text-[10px] font-bold mt-1" style="color:${statusColor};">${statusText}</div>
+                `;
+                btn.onclick = () => selectVariantPart(idx);
+                container.appendChild(btn);
             });
+            if (doneCount > 0) {
+                document.getElementById('variant-subtitle').innerText +=
+                    ` · ${doneCount} tasi yechilgan`;
+            }
         }
 
         function selectVariantPart(partIndex) {
+            const part = variantParts[partIndex];
+            if (!part) return;
             currentPartIndex = partIndex;
-            quizQuestions = [...variantParts[partIndex]];
+            startRange(part.from, part.to, `${partIndex + 1}-bo'lim`);
+        }
+
+        function startRange(from, to, label) {
+            quizMode = 'variant';
+            isRetryRun = false;
+            currentRange = { from, to, label };
+            let questions = subjectQuestions.slice(from - 1, to);
+            if (getShufflePref()) questions = shuffleArray(questions);
+            launchQuiz(questions, `${fixUzbekChars(currentSubject)} | ${label} (${from}–${to})`, goBackToVariantSelection, false);
+        }
+
+        function startCustomRange() {
+            const total = subjectQuestions.length;
+            let from = parseInt(document.getElementById('range-from').value, 10);
+            let to = parseInt(document.getElementById('range-to').value, 10);
+            if (isNaN(from)) from = 1;
+            if (isNaN(to)) to = total;
+            if (from < 1 || to > total || from > to) {
+                showToast(`Oraliq 1 dan ${total} gacha bo'lishi kerak`, 'error');
+                return;
+            }
+            currentPartIndex = variantParts.findIndex(p => p.from === from && p.to === to);
+            startRange(from, to, currentPartIndex >= 0 ? `${currentPartIndex + 1}-bo'lim` : 'Oraliq');
+        }
+
+        function startNextPart() {
+            if (quizMode === 'variant' && currentPartIndex >= 0 && currentPartIndex < variantParts.length - 1) {
+                selectVariantPart(currentPartIndex + 1);
+            }
+        }
+
+        function retryWrongAnswers() {
+            const wrong = quizQuestions.filter((q, i) => userAnswers[i] !== q.correct);
+            if (wrong.length === 0) return;
+            const back = quizMode === 'variant' ? goBackToVariantSelection : goBackToSubjects;
+            isRetryRun = true;
+            launchQuiz(shuffleArray(wrong), `${fixUzbekChars(currentSubject)} | Xatolar (${wrong.length} ta)`, back, false);
+        }
+
+        // Savollar ro'yxatini quiz ekranida ishga tushiradi
+        function launchQuiz(questions, headerTitle, backAction, withTimer) {
+            clearTimeout(autoAdvanceTimeout);
+            stopTimer();
+            quizQuestions = questions;
             userAnswers = Array(quizQuestions.length).fill(null);
             currentIndex = 0;
-
             showScreen('quiz-screen', 'animate-fade');
-            updateHeader(true, () => goBackToVariantSelection(), `${currentSubject} | ${partIndex + 1}-variant`, true, false);
+            updateHeader(true, backAction, headerTitle, true, withTimer);
             document.getElementById('current-badge').innerText = '1';
             document.getElementById('total-badge').innerText = quizQuestions.length;
-            stopTimer();
-            const timerBox = document.getElementById('timer-box');
-            timerBox.classList.add('hidden');
-            timerBox.style.display = 'none';
-
+            trackAttemptStart();
+            if (withTimer) startTimer();
             renderNavDots();
             showQuestion();
-            trackAttemptStart();
-            showToast(`${quizQuestions.length} ta savol yuklandi (${partIndex + 1}-variant)`, 'success');
+            showToast(`${quizQuestions.length} ta savol yuklandi`, 'success');
         }
 
         function goBackToVariantSelection() {
             if (!document.getElementById('quiz-screen').classList.contains('hidden')) {
                 showModal(
-                    "Variantni tark etish",
-                    "Joriy variantdagi javoblaringiz saqlanmaydi. Davom etmoqchimisiz?",
+                    "Bo'limni tark etish",
+                    "Joriy bo'limdagi javoblaringiz saqlanmaydi. Davom etmoqchimisiz?",
                     [
                         { text: "Qolish", styleClass: "background:var(--bg);color:var(--text-sec);border:1px solid var(--border);", action: null },
                         { text: "Chiqish", styleClass: "background:var(--error-bg);color:var(--error);border:1px solid rgba(220,38,38,0.15);", action: () => { clearTimeout(autoAdvanceTimeout); showVariantSelectionScreen(); } }
@@ -1798,47 +1971,24 @@
         async function startQuiz(subjectName, mode = 'exam') {
             currentSubject = subjectName;
             quizMode = mode;
+            isRetryRun = false;
+            currentRange = null;
+            currentPartIndex = -1;
             const spinner = document.getElementById('loading-spinner');
             spinner.classList.remove('hidden');
             try {
-                let data = await fetchSubjectData(currentDirection, currentSemester, subjectName);
-                let rawQuestions = extractQuestions(data);
-                if (rawQuestions.length === 0) throw new Error("Savollar topilmadi");
-
-                let allQuestions = [...rawQuestions].map(normalizeQuestion).filter(q => q !== null);
-                if (allQuestions.length === 0) throw new Error("Savollar o'qilmadi");
-                allQuestions.sort(() => Math.random() - 0.5);
-
+                subjectQuestions = await loadSubjectQuestions(subjectName);
                 if (quizMode === 'exam') {
-                    quizQuestions = allQuestions.slice(0, Math.min(allQuestions.length, 35));
+                    const picked = shuffleArray(subjectQuestions).slice(0, Math.min(subjectQuestions.length, 35));
+                    launchQuiz(picked, fixUzbekChars(subjectName).toUpperCase(), goBackToSubjects, true);
                 } else {
-                    quizQuestions = allQuestions;
+                    quizMode = 'all';
+                    const qs = getShufflePref() ? shuffleArray(subjectQuestions) : [...subjectQuestions];
+                    launchQuiz(qs, `${fixUzbekChars(subjectName)} | Barcha savollar`, goBackToSubjects, false);
                 }
-
-                currentIndex = 0;
-                userAnswers = Array(quizQuestions.length).fill(null);
-                showScreen('quiz-screen', 'animate-fade');
-                const showTimer = (quizMode === 'exam');
-                updateHeader(true, goBackToSubjects, fixUzbekChars(subjectName).toUpperCase(), true, showTimer);
-                document.getElementById('current-badge').innerText = '1';
-                document.getElementById('total-badge').innerText = quizQuestions.length;
-                trackAttemptStart();
-                if (showTimer) startTimer();
-                else {
-                    const timerBox = document.getElementById('timer-box');
-                    timerBox.classList.add('hidden');
-                    timerBox.style.display = 'none';
-                }
-                renderNavDots();
-                showQuestion();
-                showToast(`${quizQuestions.length} ta savol yuklandi`, 'success');
             } catch (error) {
                 console.error("Xatolik:", error);
-                showModal(
-                    "Test mavjud emas",
-                    `<b>${fixUzbekChars(currentDirection)}</b> yo'nalishida <b>${fixUzbekChars(subjectName)}</b> fanidan testlar topilmadi.`,
-                    [{ text: "Tushunarli", styleClass: "background:var(--primary);color:#fff;", action: null }]
-                );
+                showLoadError(subjectName);
                 goBackToSubjects();
             } finally {
                 spinner.classList.add('hidden');
@@ -2131,14 +2281,35 @@
             document.getElementById('result-summary').innerHTML = summaryText;
             document.getElementById('stat-correct').innerText = correctTotal;
             document.getElementById('stat-wrong').innerText = wrongTotal + unanswered;
-            if (quizMode === 'exam') { const timeSpent = TIME_LIMIT - remainingSeconds;
+            if (quizMode === 'exam' && !isRetryRun) { const timeSpent = TIME_LIMIT - remainingSeconds;
                 document.getElementById('stat-time').innerText = formatTime(timeSpent); } else { document.getElementById('stat-time').innerText = '-'; }
-            const storageKey = getYearFolder() === '2025-2026'
-                ? `best_${currentDegree}_${currentDirection}_${currentSemester}_${currentSubject}`
-                : `best_${getYearFolder()}_${navPath.join('_')}_${currentSubject}`;
+
+            // Qo'shimcha tugmalar: keyingi bo'lim va xatolarni qayta yechish
+            const hasNext = quizMode === 'variant' && !isRetryRun && currentRange && currentPartIndex >= 0 &&
+                currentPartIndex < variantParts.length - 1 && variantParts[currentPartIndex].from === currentRange.from;
+            const nextBtn = document.getElementById('next-part-btn');
+            nextBtn.classList.toggle('hidden', !hasNext);
+            if (hasNext) {
+                const np = variantParts[currentPartIndex + 1];
+                nextBtn.innerHTML = `Keyingi bo'lim (${np.from}–${np.to}) <i class="icon-arrow-right" style="font-size:14px;"></i>`;
+            }
+            const missed = wrongTotal + unanswered;
+            const retryBtn = document.getElementById('retry-wrong-btn');
+            retryBtn.classList.toggle('hidden', missed === 0);
+            retryBtn.innerHTML = `<i class="icon-rotate-ccw" style="font-size:14px;"></i> Xatolarni qayta yechish (${missed} ta)`;
+
+            // Xatolar ustida ishlash natijasi rekordga yozilmaydi
+            if (isRetryRun) {
+                document.getElementById('best-score-box').classList.add('hidden');
+                return;
+            }
+            let storageKey = subjectStorageKey();
+            if (quizMode === 'variant' && currentRange) storageKey = rangeStorageKey(currentRange.from, currentRange.to);
+            else if (quizMode === 'all') storageKey += '_all';
             const bestScore = parseInt(localStorage.getItem(storageKey) || '0');
             document.getElementById('best-score-box').classList.remove('hidden');
             document.getElementById('best-score-val').innerText = bestScore + '%';
+            if (quizMode === 'variant' && localStorage.getItem(storageKey) === null) localStorage.setItem(storageKey, scorePercent);
             if (scorePercent > bestScore) {
                 localStorage.setItem(storageKey, scorePercent);
                 setTimeout(() => {
@@ -2161,10 +2332,10 @@
         }
 
         function restartQuiz() {
-            if (currentDirection && currentSemester && currentSubject) {
-                if (quizMode === 'variant') startVariantMode(currentSubject);
-                else startQuiz(currentSubject, 'exam');
-            } else { goHome(); }
+            if (!currentSubject) { goHome(); return; }
+            if (quizMode === 'variant' && currentRange) startRange(currentRange.from, currentRange.to, currentRange.label);
+            else if (quizMode === 'variant') startVariantMode(currentSubject);
+            else startQuiz(currentSubject, quizMode === 'all' ? 'all' : 'exam');
         }
 
         function goHome() {
